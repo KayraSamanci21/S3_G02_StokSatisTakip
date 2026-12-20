@@ -64,3 +64,10 @@ class StokYonetici:
         if self.vt.urunun_satis_sayisi(urun_id) > 0:
             raise ValueError("Bu ürünün satış kaydı olduğu için silinemez.")
         self.vt.urun_sil(urun_id)
+
+    def kritik_stoktaki_urunler(self):
+        liste = []
+        for urun in self.urunleri_listele():
+            if urun.stok_az_mi():
+                liste.append(urun)
+        return liste

@@ -15,6 +15,8 @@ class Tablo(ctk.CTkFrame):
         self.agac.pack(side="left", fill="both", expand=True)
         kaydirma.pack(side="right", fill="y")
 
+        self.agac.tag_configure("kritik", background="#f8d7da", foreground="#8b1a1a")
+
     def temizle(self):
         for satir in self.agac.get_children():
             self.agac.delete(satir)

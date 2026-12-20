@@ -77,6 +77,8 @@ class SatisEkrani(ctk.CTkFrame):
         try:
             satis, guncel_urun = self.satis_yonetici.satis_yap(urun.id, self.adet_giris.get())
             messagebox.showinfo("Bilgi", f"Satış kaydedildi. Toplam tutar: {satis.toplam_tutar():.2f} TL")
+            if guncel_urun.stok_az_mi():
+                messagebox.showwarning("Stok Uyarısı", f"{guncel_urun.ad} ürününün stoğu kritik seviyede! Kalan stok: {guncel_urun.stok}")
             self.adet_giris.delete(0, "end")
             self.yenile()
         except ValueError as hata:

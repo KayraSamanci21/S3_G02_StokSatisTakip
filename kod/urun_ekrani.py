@@ -52,7 +52,10 @@ class UrunEkrani(ctk.CTkFrame):
 
         self.tablo.temizle()
         for urun in self.yonetici.urunleri_listele():
-            self.tablo.satir_ekle(urun.tablo_satiri())
+            if urun.stok_az_mi():
+                self.tablo.satir_ekle(urun.tablo_satiri(), "kritik")
+            else:
+                self.tablo.satir_ekle(urun.tablo_satiri())
 
     def secili_kategori_id(self):
         return self.kategoriler.get(self.kategori_secim.get())

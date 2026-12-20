@@ -137,5 +137,25 @@ class VeriTabani:
             raise
         return True
 
+    def rapor_ozeti(self, baslangic):
+        self.imlec.execute("""
+            SELECT COUNT(*), IFNULL(SUM(adet), 0), IFNULL(SUM(adet * birim_fiyat), 0)
+            FROM satislar
+            WHERE tarih >= ?
+        """, (baslangic,))
+        return self.imlec.fetchone()
+
+    def en_cok_satanlar(self, baslangic, limit):
+        self.imlec.execute("""
+            SELECT u.ad, SUM(s.adet), SUM(s.adet * s.birim_fiyat)
+            FROM satislar s
+            JOIN urunler u ON s.urun_id = u.id
+            WHERE s.tarih >= ?
+            GROUP BY s.urun_id
+            ORDER BY SUM(s.adet) DESC
+            LIMIT ?
+        """, (baslangic, limit))
+        return self.imlec.fetchall()
+
     def kapat(self):
         self.baglanti.close()

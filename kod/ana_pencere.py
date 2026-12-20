@@ -4,9 +4,11 @@ from tkinter import ttk
 from veritabani import VeriTabani
 from stok_yonetici import StokYonetici
 from satis_yonetici import SatisYonetici
+from rapor import SatisRaporu
 from kategori_ekrani import KategoriEkrani
 from urun_ekrani import UrunEkrani
 from satis_ekrani import SatisEkrani
+from rapor_ekrani import RaporEkrani
 
 
 class AnaPencere(ctk.CTk):
@@ -19,6 +21,7 @@ class AnaPencere(ctk.CTk):
         self.vt = VeriTabani()
         self.stok_yonetici = StokYonetici(self.vt)
         self.satis_yonetici = SatisYonetici(self.vt, self.stok_yonetici)
+        self.rapor = SatisRaporu(self.vt, self.stok_yonetici)
 
         self.tablo_stilini_ayarla()
 
@@ -42,8 +45,8 @@ class AnaPencere(ctk.CTk):
         self.satis_ekrani = SatisEkrani(self.sekmeler.tab("Satışlar"), self.satis_yonetici, self.stok_yonetici)
         self.satis_ekrani.pack(fill="both", expand=True)
 
-        yazi = ctk.CTkLabel(self.sekmeler.tab("Raporlar"), text="Bu bölüm henüz hazır değil.", font=("Arial", 14))
-        yazi.pack(pady=40)
+        self.rapor_ekrani = RaporEkrani(self.sekmeler.tab("Raporlar"), self.rapor)
+        self.rapor_ekrani.pack(fill="both", expand=True)
 
         self.protocol("WM_DELETE_WINDOW", self.kapat)
 
@@ -61,6 +64,8 @@ class AnaPencere(ctk.CTk):
             self.kategori_ekrani.yenile()
         elif secili == "Satışlar":
             self.satis_ekrani.yenile()
+        elif secili == "Raporlar":
+            self.rapor_ekrani.yenile()
 
     def kapat(self):
         self.vt.kapat()
