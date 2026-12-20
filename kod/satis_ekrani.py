@@ -89,6 +89,8 @@ class SatisEkrani(ctk.CTkFrame):
         if satir is None:
             messagebox.showwarning("Uyarı", "Lütfen listeden bir satış seçin.")
             return
+        if not messagebox.askyesno("Onay", "Seçili satış iptal edilecek ve ürün stoğa geri eklenecek. Emin misiniz?"):
+            return
         try:
             self.satis_yonetici.satis_iptal(int(satir[0]))
             messagebox.showinfo("Bilgi", "Satış iptal edildi, ürün stoğa geri eklendi.")

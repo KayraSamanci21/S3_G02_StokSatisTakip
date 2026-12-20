@@ -74,6 +74,8 @@ class KategoriEkrani(ctk.CTkFrame):
         if self.secili_id is None:
             messagebox.showwarning("Uyarı", "Lütfen listeden bir kategori seçin.")
             return
+        if not messagebox.askyesno("Onay", "Seçili kategoriyi silmek istediğinize emin misiniz?"):
+            return
         try:
             self.yonetici.kategori_sil(self.secili_id)
             messagebox.showinfo("Bilgi", "Kategori silindi.")

@@ -102,6 +102,8 @@ class UrunEkrani(ctk.CTkFrame):
         if self.secili_id is None:
             messagebox.showwarning("Uyarı", "Lütfen listeden bir ürün seçin.")
             return
+        if not messagebox.askyesno("Onay", "Seçili ürünü silmek istediğinize emin misiniz?"):
+            return
         try:
             self.yonetici.urun_sil(self.secili_id)
             messagebox.showinfo("Bilgi", "Ürün silindi.")
