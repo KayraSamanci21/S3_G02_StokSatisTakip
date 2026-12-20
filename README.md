@@ -115,7 +115,7 @@ Projede yapay zekâ aracı olarak **Claude (Anthropic)** kullanılmıştır.
 
 | Dosya / İş | Kullanım |
 |---|---|
-| Tüm `.py` dosyaları (arayüz, sınıflar, veri tabanı sınıfı) | Kod yapay zekâ desteğiyle oluşturuldu, grup üyeleri tarafından incelendi ve test edildi |
+| Tüm `.py` dosyaları (arayüz, sınıflar, veri tabanı sınıfı) | Kod, yapay zekâ ve grup üyeleri birlikte çalışarak geliştirildi; grup üyeleri tarafından incelendi ve test edildi |
 | `veritabani.sql` | Tablo tasarımı, örnek veriler ve sorgular yapay zekâ desteğiyle hazırlandı |
 | `sinif_diyagrami.png`, `ekran_goruntuleri.pdf` | Yapay zekâ desteğiyle oluşturuldu |
 | `README.md` | Yapay zekâ desteğiyle yazıldı |
