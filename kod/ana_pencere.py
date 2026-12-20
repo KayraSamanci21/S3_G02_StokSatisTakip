@@ -1,5 +1,7 @@
 import customtkinter as ctk
 
+from veritabani import VeriTabani
+
 
 class AnaPencere(ctk.CTk):
     def __init__(self):
@@ -7,6 +9,8 @@ class AnaPencere(ctk.CTk):
         self.title("Stok ve Satış Takip Sistemi")
         self.geometry("1050x640")
         self.minsize(950, 580)
+
+        self.vt = VeriTabani()
 
         baslik = ctk.CTkLabel(self, text="Stok ve Satış Takip Sistemi", font=("Arial", 22, "bold"))
         baslik.pack(pady=(15, 5))
@@ -18,3 +22,9 @@ class AnaPencere(ctk.CTk):
             self.sekmeler.add(sekme_adi)
             yazi = ctk.CTkLabel(self.sekmeler.tab(sekme_adi), text="Bu bölüm henüz hazır değil.", font=("Arial", 14))
             yazi.pack(pady=40)
+
+        self.protocol("WM_DELETE_WINDOW", self.kapat)
+
+    def kapat(self):
+        self.vt.kapat()
+        self.destroy()
