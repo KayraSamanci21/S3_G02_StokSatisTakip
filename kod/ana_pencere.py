@@ -1,7 +1,10 @@
 import customtkinter as ctk
+from tkinter import ttk
 
 from veritabani import VeriTabani
 from stok_yonetici import StokYonetici
+from kategori_ekrani import KategoriEkrani
+from urun_ekrani import UrunEkrani
 
 
 class AnaPencere(ctk.CTk):
@@ -14,18 +17,43 @@ class AnaPencere(ctk.CTk):
         self.vt = VeriTabani()
         self.stok_yonetici = StokYonetici(self.vt)
 
+        self.tablo_stilini_ayarla()
+
         baslik = ctk.CTkLabel(self, text="Stok ve Satış Takip Sistemi", font=("Arial", 22, "bold"))
         baslik.pack(pady=(15, 5))
 
-        self.sekmeler = ctk.CTkTabview(self)
+        self.sekmeler = ctk.CTkTabview(self, command=self.sekme_degisti)
         self.sekmeler.pack(fill="both", expand=True, padx=15, pady=(0, 15))
 
-        for sekme_adi in ["Ürünler", "Kategoriler", "Satışlar", "Raporlar"]:
-            self.sekmeler.add(sekme_adi)
+        self.sekmeler.add("Ürünler")
+        self.sekmeler.add("Kategoriler")
+        self.sekmeler.add("Satışlar")
+        self.sekmeler.add("Raporlar")
+
+        self.urun_ekrani = UrunEkrani(self.sekmeler.tab("Ürünler"), self.stok_yonetici)
+        self.urun_ekrani.pack(fill="both", expand=True)
+
+        self.kategori_ekrani = KategoriEkrani(self.sekmeler.tab("Kategoriler"), self.stok_yonetici)
+        self.kategori_ekrani.pack(fill="both", expand=True)
+
+        for sekme_adi in ["Satışlar", "Raporlar"]:
             yazi = ctk.CTkLabel(self.sekmeler.tab(sekme_adi), text="Bu bölüm henüz hazır değil.", font=("Arial", 14))
             yazi.pack(pady=40)
 
         self.protocol("WM_DELETE_WINDOW", self.kapat)
+
+    def tablo_stilini_ayarla(self):
+        stil = ttk.Style()
+        stil.theme_use("clam")
+        stil.configure("Treeview", font=("Arial", 11), rowheight=28)
+        stil.configure("Treeview.Heading", font=("Arial", 11, "bold"))
+
+    def sekme_degisti(self):
+        secili = self.sekmeler.get()
+        if secili == "Ürünler":
+            self.urun_ekrani.yenile()
+        elif secili == "Kategoriler":
+            self.kategori_ekrani.yenile()
 
     def kapat(self):
         self.vt.kapat()
