@@ -1,6 +1,7 @@
 import customtkinter as ctk
 
 from veritabani import VeriTabani
+from stok_yonetici import StokYonetici
 
 
 class AnaPencere(ctk.CTk):
@@ -11,6 +12,7 @@ class AnaPencere(ctk.CTk):
         self.minsize(950, 580)
 
         self.vt = VeriTabani()
+        self.stok_yonetici = StokYonetici(self.vt)
 
         baslik = ctk.CTkLabel(self, text="Stok ve Satış Takip Sistemi", font=("Arial", 22, "bold"))
         baslik.pack(pady=(15, 5))
