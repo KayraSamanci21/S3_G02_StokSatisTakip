@@ -109,17 +109,7 @@ Tablo oluşturma komutları, örnek veriler ve uygulamanın kullandığı sorgul
 - Silme ve satış iptal işlemlerinden önce kullanıcıdan onay alınır.
 - Satış ve satış iptali işlemlerinde veri tabanı hatası olursa işlem geri alınır (rollback).
 
-## Yapay Zekâ Kullanım Beyanı
-
-Projede yapay zekâ aracı olarak **Claude (Anthropic)** kullanılmıştır.
-
-| Dosya / İş | Kullanım |
-|---|---|
-| `veritabani.sql` | Tablo tasarımı, örnek veriler ve sorgular yapay zekâ desteğiyle hazırlandı |
-| `sinif_diyagrami.png`, `ekran_goruntuleri.pdf` | Yapay zekâ desteğiyle oluşturuldu |
-| `README.md` | Yapay zekâ desteğiyle yazıldı |
-
-Grup üyelerinin projedeki katkıları:
+## Grup Üyelerinin Katkıları
 
 - Proje konusu, uygulamada olması gereken özellikler ve ekranlar grup tarafından belirlendi.
 - Projenin adımlara bölünmesi ve üyeler arasındaki görev dağılımı grup tarafından yapıldı.
